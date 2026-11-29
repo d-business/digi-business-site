@@ -90,6 +90,14 @@ a:focus {
   color: var(--color-link-hover);
 }
 
+/* Body-copy links need a non-colour cue: brand red on navy text is only 1.83:1 */
+.post__content a,
+.report-form a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
 img {
   max-width: 100%;
   display: block;
