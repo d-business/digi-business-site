@@ -20,7 +20,18 @@ const { Content } = await render(post);
 <BaseLayout title={`${post.data.seoTitle ?? post.data.title} | Digital Business`} description={post.data.description}>
   <article class="container post">
     {post.data.image && (
-      <Image src={post.data.image} alt={post.data.title} width={1200} height={630} class="post__cover" />
+      <Image
+        src={post.data.image}
+        alt={post.data.title}
+        width={1200}
+        height={630}
+        widths={[640, 960, 1200]}
+        sizes="(max-width:768px) 100vw, 1200px"
+        quality={72}
+        loading="eager"
+        fetchpriority="high"
+        class="post__cover"
+      />
     )}
     <p class="post__meta">
       {post.data.pubDate.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}

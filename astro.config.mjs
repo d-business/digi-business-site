@@ -11,5 +11,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://digi-business.co.uk',
   integrations: [mdx(), sitemap()],
-  adapter: cloudflare()
+  adapter: cloudflare({ imageService: 'compile' })
 });
