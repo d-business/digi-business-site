@@ -3,11 +3,30 @@
    Plain CSS, no Tailwind. Save this as: src/styles/global.css
    ========================================================================== */
 
-/* Fira Sans (headings) and Montserrat (body) are loaded via Google Fonts —
-   see the <link> tags in src/layouts/BaseLayout.astro. No local font
-   files needed. Matched directly against the live computed styles on
-   digi-business.co.uk (verified 17 July 2026), not just the brand's
-   stated hex codes. */
+/* Fira Sans (headings) and Montserrat (body) are self-hosted via Fontsource —
+   see the imports in src/layouts/BaseLayout.astro. Colours below are matched
+   directly against the live computed styles on digi-business.co.uk
+   (verified 17 July 2026), not just the brand's stated hex codes. */
+
+/* Size-adjusted Arial fallbacks, so text barely moves when the web fonts
+   swap in (font-display: swap). Metrics from @capsizecss/metrics. */
+@font-face {
+  font-family: 'Fira Sans Fallback';
+  src: local('Arial');
+  size-adjust: 102.74%;
+  ascent-override: 91.01%;
+  descent-override: 25.79%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial');
+  size-adjust: 112.83%;
+  ascent-override: 85.79%;
+  descent-override: 22.25%;
+  line-gap-override: 0%;
+}
 
 :root {
   /* Brand colours — matched to digi-business.co.uk */
@@ -30,8 +49,8 @@
   --color-surface: #ffffff;
 
   /* Typography */
-  --font-display: 'Fira Sans', sans-serif;
-  --font-body: 'Montserrat', sans-serif;
+  --font-display: 'Fira Sans', 'Fira Sans Fallback', sans-serif;
+  --font-body: 'Montserrat', 'Montserrat Fallback', sans-serif;
 
   /* Spacing scale */
   --space-xs: 0.5rem;
