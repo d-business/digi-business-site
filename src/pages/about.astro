@@ -2,6 +2,7 @@
 export const prerender = true;
 // Save as: src/pages/about.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { getExperienceYears } from '../lib/experience.js';
 
 const { will, lynne, combined } = getExperienceYears();
@@ -60,6 +61,8 @@ const team = [
       ))}
     </div>
   </section>
+
+  <Testimonials ids={['truma', 'coachbuilt']} />
 </BaseLayout>
 
 <style>

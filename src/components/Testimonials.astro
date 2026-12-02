@@ -1,0 +1,220 @@
+---
+// Save as: src/components/Testimonials.astro
+//
+// Reusable testimonials section. Drops into any page like the other sections:
+//
+//   import Testimonials from '../components/Testimonials.astro';
+//   <Testimonials />                                  // the featured set (Coachbuilt + Truma)
+//   <Testimonials ids={['coachbuilt', 'truma']} />    // specific quotes, in this order
+//   <Testimonials ids={['coachbuilt-search']} />      // just one, by id
+//   <Testimonials limit={2} heading="What clients say" />
+//
+// Data lives in src/lib/testimonials.js — add a quote there, it shows up here.
+import { testimonials } from '../lib/testimonials.js';
+
+interface Props {
+  heading?: string;
+  eyebrow?: string;
+  ids?: string[];       // pick specific testimonials, in this order
+  limit?: number;       // cap how many show
+  class?: string;       // extra class(es) on the <section>
+}
+
+const {
+  heading = 'What our clients say',
+  eyebrow = 'Client feedback',
+  ids,
+  limit,
+  class: extraClass = '',
+} = Astro.props;
+
+// Select: by id (in the order given) if ids provided; otherwise the featured set
+// (so a bare <Testimonials /> never dumps all three Coachbuilt variants at once).
+// Then cap with `limit`.
+const featured = testimonials.filter((t) => t.featured);
+let items = ids
+  ? ids.map((id) => testimonials.find((t) => t.id === id)).filter(Boolean)
+  : (featured.length ? featured : testimonials);
+if (typeof limit === 'number') items = items.slice(0, limit);
+
+const single = items.length === 1;
+---
+
+{items.length > 0 && (
+  <section class:list={['section', 'container', 'testimonials', extraClass]}>
+    <p class="testimonials__eyebrow">{eyebrow}</p>
+    <h2 class="testimonials__heading">{heading}</h2>
+
+    <div class:list={['testimonials__grid', { 'testimonials__grid--single': single }]}>
+      {items.map((t) => (
+        <figure class="testimonial">
+          <blockquote class="testimonial__quote">
+            <p>{t.quote}</p>
+          </blockquote>
+          <figcaption class="testimonial__cite">
+            {t.logo ? (
+              <span class:list={['testimonial__logo-tile', `testimonial__logo-tile--${t.logoTone ?? 'light'}`]}>
+                <img class="testimonial__logo" src={t.logo} alt={`${t.company} logo`} loading="lazy" />
+              </span>
+            ) : (
+              <span class="testimonial__logo-tile testimonial__logo-tile--empty" aria-hidden="true"></span>
+            )}
+            <span class="testimonial__cite-text">
+              <span class="testimonial__name">{t.name}</span>
+              <span class="testimonial__role">{t.role}, {t.company}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  /* Self-contained — the global .eyebrow is scoped to index.astro, so restate it here. */
+  .testimonials__eyebrow {
+    margin: 0 0 var(--space-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .testimonials__heading {
+    margin: 0 0 var(--space-lg);
+    max-width: 24ch;
+  }
+
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    align-items: start;
+  }
+
+  /* A lone quote reads better full width than stranded in a 2-col grid. */
+  .testimonials__grid--single {
+    grid-template-columns: 1fr;
+    max-width: 760px;
+  }
+
+  .testimonial {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+  }
+
+  /* Decorative opening quote mark in brand red. */
+  .testimonial__quote {
+    position: relative;
+    margin: 0;
+    padding-top: 1.75rem;
+    flex: 1 1 auto;
+  }
+
+  .testimonial__quote::before {
+    content: '\201C';
+    position: absolute;
+    top: -0.35rem;
+    left: -0.25rem;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .testimonial__quote p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--color-heading);
+  }
+
+  .testimonial__cite {
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-style: normal;
+  }
+
+  /* Each logo sits in its own equal-height tile, so marks with different
+     backgrounds (Truma transparent, Coachbuilt reversed-on-navy) read as a
+     consistent set. `logoTone` in the data picks the tile: 'light' or 'dark'. */
+  .testimonial__logo-tile {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .testimonial__logo-tile--light {
+    background: #ffffff;
+    padding: 0 0.75rem;
+  }
+
+  .testimonial__logo-tile--light .testimonial__logo {
+    display: block;
+    height: 28px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+  }
+
+  /* The Coachbuilt mark carries its own navy ground, so it fills the tile
+     edge-to-edge; the tile background matches it to hide any sub-pixel seam. */
+  .testimonial__logo-tile--dark {
+    background: #24294f;
+    padding: 0;
+  }
+
+  .testimonial__logo-tile--dark .testimonial__logo {
+    display: block;
+    height: 52px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+  }
+
+  .testimonial__logo-tile--empty {
+    width: 52px;
+    border-style: dashed;
+    background: color-mix(in srgb, var(--color-accent) 6%, white);
+  }
+
+  .testimonial__cite-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .testimonial__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .testimonial__role {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 760px) {
+    .testimonials__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

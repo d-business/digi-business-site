@@ -2,6 +2,7 @@
 export const prerender = true;
 // Save as: src/pages/services.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { serviceDetails } from '../lib/services.js';
 
 const engagementOptions = [
@@ -59,6 +60,8 @@ const engagementOptions = [
       <a href="/contact" class="button">Book an intro call</a>
     </div>
   </section>
+
+  <Testimonials ids={['coachbuilt-short']} />
 
   <section class="section container">
     <p class="eyebrow">Our services</p>

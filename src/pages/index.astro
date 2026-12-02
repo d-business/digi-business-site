@@ -3,6 +3,7 @@ export const prerender = true;
 // Save as: src/pages/index.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OrganicGrowthChart from '../components/OrganicGrowthChart.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { getExperienceYears } from '../lib/experience.js';
 import { services } from '../lib/services.js';
 
@@ -88,6 +89,8 @@ const proof = [
     </p>
     <OrganicGrowthChart />
   </section>
+
+  <Testimonials ids={['coachbuilt', 'truma']} />
 
   <section class="section container" id="what-we-do">
     <h2>What we do</h2>
