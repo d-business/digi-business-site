@@ -14,22 +14,22 @@ export const services = [
   {
     title: 'Reporting and automation',
     description:
-      'A monthly report showing which marketing brought in enquiries and sales. We also automate the repetitive admin.',
+      'Know which marketing brought in enquiries and sales, in one plain-English report a month. Less admin too: we automate the repetitive jobs.',
   },
   {
     title: 'Email marketing',
     description:
-      'Automated follow-ups, a clean mailing list and campaigns written for buyers, managed start to finish.',
+      'Turn your mailing list into enquiries. We handle the follow-ups, the list cleaning and the campaigns.',
   },
   {
     title: 'YouTube SEO and video',
     description:
-      'YouTube SEO to get your videos found, plus the filming and editing.',
+      'Get your walkarounds and tours found on YouTube. We film, edit and optimise them.',
   },
   {
     title: 'Content creation',
     description:
-      'Stock pages, landing pages and blog posts, written for the buyer and for Google.',
+      'Copy that answers buyers\' questions in the words they use, so more visits turn into enquiries.',
   },
 ];
 
