@@ -37,12 +37,12 @@ export const serviceDetails = [
   {
     title: 'SEO and AI search',
     description:
-      'We fix the technical basics, then shape your stock pages and listings around what buyers type, so they appear in search and AI answers.',
+      'Get your stock pages and listings in front of buyers on Google and in AI answers. We fix the technical basics, then rework your pages around the words buyers type.',
   },
   {
     title: 'Paid media',
     description:
-      "We run your Google Ads and Meta adverts and track every pound to an enquiry. Spend that doesn't bring buyers is cut. Winners get more.",
+      "Ad spend that brings in buyers, not just clicks. We run your Google Ads and Meta adverts and track what each one costs per enquiry. Ads that don't bring buyers get cut. The ones that do get more budget.",
   },
   {
     title: 'Reporting and automation',
@@ -52,16 +52,16 @@ export const serviceDetails = [
   {
     title: 'Email marketing',
     description:
-      'We run your email end to end: automated follow-ups, tidy data, fresh content and campaign management, so buyers hear from you at the right time.',
+      'Stay in touch with buyers until they are ready to buy. We set up the automated follow-ups, keep your list clean, and write and send the campaigns.',
   },
   {
     title: 'YouTube SEO and video',
     description:
-      'We optimise your channel for YouTube search, then handle the filming and editing so videos look sharp and earn the click.',
+      'Get your videos in front of buyers searching on YouTube. We set up your channel for YouTube search, then film and edit your walkarounds and tours.',
   },
   {
     title: 'Content creation',
     description:
-      'High quality copy and landing pages, written for the buyer reading them and the search engine finding them, tied to your wider strategy.',
+      'Pages that turn visits into enquiries. We write copy and landing pages that answer buyers\' questions and rank in search, as part of your wider plan.',
   },
 ];
