@@ -39,7 +39,7 @@ Start with the search itself. Every month, UK buyers type "campervans for sale" 
 
 "Caravans for sale" and "motorhomes for sale" sit at about 60,500 each. So campervans pull in almost twice the searches of either.
 
-That is not a rounding error. It is one buyer in two looking at a different kind of vehicle from the one most forecourts are built around.
+“Campervans for sale” gets about 1.8 times as many estimated monthly searches as either comparison term.
 
 The lead holds when you break it down. "VW campervans for sale" on its own runs at roughly 18,100 searches a month.
 
@@ -230,7 +230,7 @@ Only this time your campervans are the first thing they find. The pages you buil
 
 That is not luck. It is the quiet December work paying off on schedule.
 
-You can start building that January now. Request your free Search Demand Report and get the local split your stock plan should run on.
+You can start building that January now. [Request your free Search Demand Report](/free-search-demand-report/) and get the local split your stock plan should run on.
 
 ## Frequently asked questions
 
