@@ -86,7 +86,7 @@ New pages and rewrites take weeks to index and earn their rankings. Google does 
 
 Build them in November and they are mature and ranking when demand returns in January. Build them in March and you are invisible for the first wave of buyers.
 
-The quiet period is production time, not downtime. Your static caravan pages are a good place to start, where search volume is high and the competition for rankings is surprisingly thin. *[Internal link, once live: why your used stock pages don't rank.]*
+The quiet period is production time, not downtime. Your static caravan pages are a good place to start, where search volume is high and the competition for rankings is surprisingly thin.
 
 ### Be live for January, not the March scramble
 Demand jumps more than 80% in January. Yet a lot of the trade waits until spring to spend and publish.
@@ -101,7 +101,7 @@ Pages that answer those questions catch the buyer now and convert them in spring
 ### Keep catching the events that buck the trend
 The autumn and February shows and the new-model launches create their own spikes against the seasonal floor.
 
-Don't let a quiet month mean switching off the pages that catch show and launch demand. *[Internal links, once live: catching show visitors after the show; 2027 model launches.]*
+Don't let a quiet month mean switching off the pages that catch show and launch demand. See how to [follow up after the show](/blog/motorhome-and-caravan-show-leads/) and [get found for the 2027 model launches](/blog/new-model-launches/).
 
 ### Don't cut your paid spend to zero
 Fewer rivals bidding in the quiet months can mean cheaper clicks for the high-intent searches that are left. The core term holds its competition and roughly its cost-per-click all year round, so the auction never really empties out.
@@ -120,7 +120,7 @@ That is what the free Search Demand Report gives you: when buyers near you searc
 
 Once you can see your curve, the five moves slot into a calendar. You know which weeks to build, which to publish, which to spend. No guessing. Just a plan you can hand over and get on with.
 
-See when buyers in your area start searching. *[CTA button: Get your free report]*
+See when buyers in your area start searching. [Get your free Search Demand Report](/free-search-demand-report/).
 
 ## Frequently asked questions
 
